@@ -1,0 +1,57 @@
+# Builds the website and uploads it to the Namecheap cPanel hosting
+# every time something is merged into main. No manual build or upload.
+#
+# One-time setup in GitHub: Settings > Secrets and variables > Actions
+#   Secrets:   FTP_SERVER    e.g. ftp.banorinc.com
+#              FTP_USERNAME  the cPanel FTP account
+#              FTP_PASSWORD  that account's password
+#   Variable:  FTP_DIR       folder the site lives in, ending in /
+#                            (optional, defaults to public_html/)
+
+name: Deploy website
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Uploads only files that changed since the last deploy. It never deletes
+      # files it did not upload itself, so the backend, email and anything else
+      # in the hosting account are left alone. .htaccess is not touched.
+      - name: Upload to cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: frontend/dist/
+          server-dir: ${{ vars.FTP_DIR || 'public_html/' }}
+          exclude: |
+            **/.htaccess

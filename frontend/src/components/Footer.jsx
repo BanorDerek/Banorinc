@@ -1,56 +1,49 @@
 import { Link } from 'react-router-dom'
-import logo from '../assets/logo.png'  // Add this import
+import { Brand } from './Nav.jsx'
+import { contact } from '../data.js'
 
 export default function Footer() {
-  const year = new Date().getFullYear()
   return (
     <footer className="footer">
-      <div className="container">
-        <div className="footer__grid">
-          <div className="footer__brand">
-            <Link to="/" style={{ display: 'inline-block' }}>
-              <img 
-                src={logo} 
-                alt="BanorInc. Logo" 
-                style={{ 
-                  height: '100px', 
-                  width: 'auto', 
-                  objectFit: 'contain',
-                  marginBottom: '12px',
-                }} 
-              />
-            </Link>
-            <p>
-              BanorInc. builds and operates technology-driven businesses that create 
-              practical value — from sustainable supply chain solutions to platforms 
-              that simplify everyday life.
+      <div className="wrap">
+        <div className="footer__top">
+          <div>
+            <Brand light />
+            <p className="footer__about">
+              Banorinc builds and runs businesses that solve practical problems: a supply chain company for
+              Nigeria’s core industries, and software people use every day.
             </p>
           </div>
-
           <div>
-            <h4>Quick Links</h4>
-            <div className="footer__links">
-              <Link to="/">Home</Link>
-              <Link to="/about">About Us</Link>
-              <Link to="/service">Our Solutions</Link>
-          
-              <Link to="/contact">Contact Us</Link>
-            </div>
+            <h2>Ventures</h2>
+            <ul>
+              <li><Link to="/service/supply-chain">Banorinc SCS</Link></li>
+              <li><Link to="/work#blue-tidy">BlueTidy</Link></li>
+              <li><Link to="/work#circle">Circle</Link></li>
+              <li><Link to="/work#ulondu">Ulondu</Link></li>
+            </ul>
           </div>
-
           <div>
-            <h4>Contact Info</h4>
-            <div className="footer__contact">
-              <span>Plot 10CC Bosun Adekoya Street, Lekki, Lagos, Nigeria</span>
-              <a href="tel:+2348170028278">+234 817 002 8278</a>
-              <a href="mailto:info@banorinc.com">info@banorinc.com</a>
-            </div>
+            <h2>Company</h2>
+            <ul>
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/service">Services</Link></li>
+              <li><Link to="/service/market-development">Market development</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Lagos office</h2>
+            <ul>
+              <li>{contact.address}</li>
+              {contact.phones.map(([n, h]) => <li key={h}><a href={h}>{n}</a></li>)}
+              <li><a href={contact.emailHref}>{contact.email}</a></li>
+            </ul>
           </div>
         </div>
-
         <div className="footer__bottom">
-          <span>&copy; {year} BanorInc. All rights reserved.</span>
-          <span>Technology · Solutions · Products</span>
+          <span>© {new Date().getFullYear()} Banorinc. All rights reserved.</span>
+          <span>Banorinc SCS is a Banorinc company.</span>
         </div>
       </div>
     </footer>
