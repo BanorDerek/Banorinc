@@ -168,8 +168,9 @@ export function ProductPanel({ id, flip = false, detailed = false }) {
           <div><dt>Status</dt><dd>{p.status}</dd></div>
         </dl>
         <div className="btn-row">
+          {p.appStore && <a className="btn btn--solid" href={p.appStore} target="_blank" rel="noopener noreferrer">Download on the App Store</a>}
           {p.url
-            ? <a className="btn btn--solid" href={p.url} target="_blank" rel="noopener noreferrer">Visit bluetidy.com</a>
+            ? <a className="btn btn--line" href={p.url} target="_blank" rel="noopener noreferrer">Use it on the web</a>
             : detailed
               ? <Link className="btn btn--solid" to={`/contact?subject=${encodeURIComponent(p.name + ' early access')}`}>Ask about early access</Link>
               : <Link className="btn btn--solid" to={`/work#${ids[id]}`}>More about {p.name}</Link>}

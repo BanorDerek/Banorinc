@@ -105,9 +105,10 @@ export const products = {
       ['One place to manage', 'Cleaning across several properties is handled from one account.'],
       ['Less admin', 'Fewer messages and phone calls between a checkout and the next check-in.'],
     ],
-    platform: 'Web',
-    status: 'Live at bluetidy.com',
+    platform: 'iPhone app and web',
+    status: 'Live on the App Store and at bluetidy.com',
     url: 'https://bluetidy.com',
+    appStore: 'https://apps.apple.com/app/id6765632608',
   },
 }
 
