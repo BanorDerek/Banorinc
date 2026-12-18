@@ -50,7 +50,7 @@ export default function Contact() {
             <h2 className="display" style={{ fontSize: 'var(--t-xl)' }}>Lagos office</h2>
             <dl>
               <div><dt>Address</dt><dd>{contact.address}</dd></div>
-              <div><dt>Phone</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
+              <div><dt>Phone</dt><dd>{contact.phones.map(([n, h], i) => <span key={h}>{i > 0 && <br />}<a href={h}>{n}</a></span>)}</dd></div>
               <div><dt>Email</dt><dd><a href={contact.emailHref}>{contact.email}</a></dd></div>
               <div><dt>Hours</dt><dd>{contact.hours}</dd></div>
             </dl>

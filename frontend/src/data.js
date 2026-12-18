@@ -27,8 +27,10 @@ export const photos = {
 
 export const contact = {
   address: 'Plot 10CC Bosun Adekoya Street, Lekki, Lagos, Nigeria',
-  phone: '+234 817 002 8278',
-  phoneHref: 'tel:+2348170028278',
+  phones: [
+    ['+234 817 002 8278', 'tel:+2348170028278'],
+    ['+234 907 896 4773', 'tel:+2349078964773'],
+  ],
   email: 'info@banorinc.com',
   emailHref: 'mailto:info@banorinc.com',
   hours: 'Monday to Friday, 9am to 5pm WAT',

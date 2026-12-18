@@ -58,7 +58,7 @@ export function RfqBand({ title = 'Have an RFQ on your desk?', body = 'Send it o
         <div>
           <dl>
             <div><dt>Email</dt><dd><a href={contact.emailHref}>{contact.email}</a></dd></div>
-            <div><dt>Phone</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
+            <div><dt>Phone</dt><dd>{contact.phones.map(([n, h], i) => <span key={h}>{i > 0 && <br />}<a href={h}>{n}</a></span>)}</dd></div>
           </dl>
           <Link to="/contact?subject=Request%20for%20Quote" className="btn btn--light">Send an RFQ</Link>
         </div>

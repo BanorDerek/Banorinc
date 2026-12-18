@@ -36,7 +36,7 @@ export default function Footer() {
             <h2>Lagos office</h2>
             <ul>
               <li>{contact.address}</li>
-              <li><a href={contact.phoneHref}>{contact.phone}</a></li>
+              {contact.phones.map(([n, h]) => <li key={h}><a href={h}>{n}</a></li>)}
               <li><a href={contact.emailHref}>{contact.email}</a></li>
             </ul>
           </div>
