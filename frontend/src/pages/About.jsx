@@ -24,7 +24,7 @@ export default function About() {
               specifications, honest prices, and orders that arrive when we said they would.
             </p>
             <p>
-              The same discipline now goes into the software we build. Blue Tidy, Circle and Ulondu each
+              The same discipline now goes into the software we build. BlueTidy, Circle and Ulondu each
               began with a problem someone on the team had, and each is run by the people who built it.
             </p>
             <Link className="text-link" to="/businesses">See all ventures</Link>

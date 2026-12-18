@@ -140,7 +140,7 @@ function UlonduArt() {
 const art = {
   circle: <CircleArt />,
   ulondu: <UlonduArt />,
-  bluetidy: <img src={bluetidy} alt="Blue Tidy whale logo" loading="lazy" />,
+  bluetidy: <img src={bluetidy} alt="BlueTidy whale logo" loading="lazy" />,
 }
 const icons = { circle: circleIcon, ulondu: ulonduMark, bluetidy: null }
 const ids = { circle: 'circle', ulondu: 'ulondu', bluetidy: 'blue-tidy' }

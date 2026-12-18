@@ -18,7 +18,7 @@ export default function Footer() {
             <h2>Ventures</h2>
             <ul>
               <li><Link to="/service/supply-chain">Banorinc SCS</Link></li>
-              <li><Link to="/work#blue-tidy">Blue Tidy</Link></li>
+              <li><Link to="/work#blue-tidy">BlueTidy</Link></li>
               <li><Link to="/work#circle">Circle</Link></li>
               <li><Link to="/work#ulondu">Ulondu</Link></li>
             </ul>

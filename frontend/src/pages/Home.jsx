@@ -51,7 +51,7 @@ export default function Home() {
             <p>
               Supply chain work teaches you to respect lead times, to measure what you promise and to
               finish the order. Today Banorinc runs Banorinc SCS for industrial clients, and builds
-              products of its own: Blue Tidy for property hosts, Circle for private groups, and Ulondu
+              products of its own: BlueTidy for property hosts, Circle for private groups, and Ulondu
               for interior designers.
             </p>
             <Link to="/about" className="text-link">More about Banorinc</Link>

@@ -39,7 +39,7 @@ export default function Service() {
           <div>
             <h2 className="display">Software</h2>
             <p>
-              We build and run our own apps: Blue Tidy, Circle and Ulondu. If you have a product you
+              We build and run our own apps: BlueTidy, Circle and Ulondu. If you have a product you
               want built properly, we are open to the right partnership.
             </p>
             <Link className="btn btn--ink" to="/work">See our products</Link>

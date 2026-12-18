@@ -46,7 +46,7 @@ export const ventures = [
     to: '/service/supply-chain',
   },
   {
-    name: 'Blue Tidy',
+    name: 'BlueTidy',
     kind: 'Software',
     summary: 'Connects property hosts with professional cleaners, so rentals are ready for the next guest.',
     status: 'Live',
@@ -98,9 +98,9 @@ export const products = {
     status: 'In development. Beta testing next.',
   },
   bluetidy: {
-    name: 'Blue Tidy',
+    name: 'BlueTidy',
     line: 'Turnover cleaning without the group chat.',
-    body: 'Blue Tidy connects property hosts with professional cleaners and takes the back-and-forth out of keeping a rental ready for the next guest.',
+    body: 'BlueTidy connects property hosts with professional cleaners and takes the back-and-forth out of keeping a rental ready for the next guest.',
     features: [
       ['Find cleaners', 'Hosts connect with professional cleaners near their properties.'],
       ['Verified providers', 'Cleaners on the platform are vetted before they take work.'],
