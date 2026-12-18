@@ -79,7 +79,6 @@ export const products = {
       ['Event chat and album', 'A chat thread and a shared photo album for every event.'],
       ['Check-in and costs', 'QR check-in at the door, and a running tally of who paid for what.'],
     ],
-    stack: 'SwiftUI, Supabase, Sign in with Apple',
     platform: 'iPhone',
     status: 'In beta on TestFlight. App Store release coming.',
   },
@@ -93,8 +92,7 @@ export const products = {
       ['Client sharing', 'Scoped guest links with permission-controlled, version-safe editing.'],
       ['Studios and individuals', 'Separate plans for independent designers and for design firms.'],
     ],
-    stack: 'Unity 6, Node.js, PostgreSQL',
-    platform: 'iOS and Mac',
+    platform: 'iOS, Mac and web',
     status: 'In development. Beta testing next.',
   },
   bluetidy: {

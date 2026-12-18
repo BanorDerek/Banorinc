@@ -164,7 +164,6 @@ export function ProductPanel({ id, flip = false, detailed = false }) {
         )}
         <dl className="product__meta">
           <div><dt>Platform</dt><dd>{p.platform}</dd></div>
-          {p.stack && <div><dt>Built with</dt><dd>{p.stack}</dd></div>}
           <div><dt>Status</dt><dd>{p.status}</dd></div>
         </dl>
         <div className="btn-row">
