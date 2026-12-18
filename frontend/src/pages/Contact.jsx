@@ -1,152 +1,101 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import Reveal from '../components/Reveal.jsx'
-import Icon from '../components/Icon.jsx'
+import { useSearchParams } from 'react-router-dom'
+import { contact } from '../data.js'
+import { PageHead } from '../components/Blocks.jsx'
 
-const info = [
-  { icon: 'mapPin', title: 'Location', body: 'Plot 10CC Bosun Adekoya Street, Lekki, Lagos, Nigeria' },
-  { icon: 'phone', title: 'Phone', body: '+234 817 002 8278', href: 'tel:+2348170028278' },
-  { icon: 'mail', title: 'Email', body: 'info@banorinc.com', href: 'mailto:info@banorinc.com' },
-  { icon: 'clock', title: 'Working Hours', body: 'Mon – Fri, 9am to 5pm' },
-]
-
-const initialForm = { name: '', email: '', phone: '', company: '', subject: '', message: '' }
+const blank = { name: '', email: '', phone: '', company: '', subject: '', message: '' }
 
 export default function Contact() {
-  const [form, setForm] = useState(initialForm)
+  const [params] = useSearchParams()
+  const [form, setForm] = useState({ ...blank, subject: params.get('subject') || '' })
   const [status, setStatus] = useState(null)
-  const [isLoading, setIsLoading] = useState(false)
+  const [sending, setSending] = useState(false)
 
-  function handleChange(e) {
-    const { name, value } = e.target
-    setForm((f) => ({ ...f, [name]: value }))
-  }
+  const change = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }))
 
-  async function handleSubmit(e) {
+  async function submit(e) {
     e.preventDefault()
-    setIsLoading(true)
+    setSending(true)
     setStatus(null)
-
     try {
-      // ✅ USE YOUR DOMAIN - NOT LOCALHOST
-      const response = await fetch('https://www.banorinc.com/api/contact', {
+      const res = await fetch('https://www.banorinc.com/api/contact', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       })
-
-      const data = await response.json()
-
-      if (response.ok) {
-        setStatus({ type: 'success', message: data.message })
-        setForm(initialForm)
+      const data = await res.json().catch(() => ({}))
+      if (res.ok) {
+        setStatus({ ok: true, text: data.message || 'Message sent. We’ll reply within one business day.' })
+        setForm(blank)
       } else {
-        setStatus({ type: 'error', message: data.error || 'Something went wrong.' })
+        setStatus({ ok: false, text: data.error || `The message didn’t send. Email us at ${contact.email} instead.` })
       }
-    } catch (error) {
-      console.error('Form submission error:', error)
-      setStatus({ type: 'error', message: 'Network error. Please try again.' })
+    } catch {
+      setStatus({ ok: false, text: `The message didn’t send because the connection failed. Try again, or email ${contact.email}.` })
     } finally {
-      setIsLoading(false)
+      setSending(false)
     }
   }
 
   return (
     <>
-      <section className="page-hero">
-        <div className="container page-hero__inner">
-          <Reveal>
-            <div className="breadcrumb">
-              <Link to="/">Home</Link><span>/</span><span>Contact Us</span>
-            </div>
-            <h1>Contact Us</h1>
-            <p style={{ color: 'rgba(255,255,255,0.72)', maxWidth: 520, marginTop: 14 }}>
-              Send us your RFQ or question — our team responds promptly, usually within one
-              business day.
-            </p>
-          </Reveal>
-        </div>
-      </section>
+      <PageHead
+        crumbs={[[null, 'Contact']]}
+        title="Contact"
+        lede="Send an RFQ, a partnership enquiry or a question about one of our products. We reply within one business day."
+      />
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="wrap contact">
+          <div>
+            <h2 className="display" style={{ fontSize: 'var(--t-xl)' }}>Lagos office</h2>
+            <dl>
+              <div><dt>Address</dt><dd>{contact.address}</dd></div>
+              <div><dt>Phone</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
+              <div><dt>Email</dt><dd><a href={contact.emailHref}>{contact.email}</a></dd></div>
+              <div><dt>Hours</dt><dd>{contact.hours}</dd></div>
+            </dl>
+          </div>
 
-      <section className="section">
-        <div className="container contact-grid">
-          <Reveal>
-            <div className="eyebrow">Get In Touch</div>
-            <h2>We&rsquo;d love to hear from you</h2>
-            <p>
-              Whether it&rsquo;s a Request for Quote, a partnership enquiry, or a question about
-              our services — reach us directly using the details below.
-            </p>
-            <div className="contact-info-list">
-              {info.map((item) => (
-                <div className="contact-info-item" key={item.title}>
-                  <span className="contact-info-item__icon"><Icon name={item.icon} size={18} /></span>
-                  <div>
-                    <h4>{item.title}</h4>
-                    {item.href ? <a href={item.href}><p>{item.body}</p></a> : <p>{item.body}</p>}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={120}>
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <div className="form-row">
-                <div className="field">
-                  <label htmlFor="name">Your Name</label>
-                  <input id="name" name="name" type="text" required value={form.name} onChange={handleChange} placeholder="Jane Doe" />
-                </div>
-                <div className="field">
-                  <label htmlFor="email">Your Email</label>
-                  <input id="email" name="email" type="email" required value={form.email} onChange={handleChange} placeholder="jane@company.com" />
-                </div>
-              </div>
-              <div className="form-row">
-                <div className="field">
-                  <label htmlFor="phone">Your Phone Number (Optional)</label>
-                  <input id="phone" name="phone" type="tel" value={form.phone} onChange={handleChange} placeholder="+234 000 000 0000" />
-                </div>
-                <div className="field">
-                  <label htmlFor="company">Your Company (Optional)</label>
-                  <input id="company" name="company" type="text" value={form.company} onChange={handleChange} placeholder="Company name" />
-                </div>
+          <form className="form" onSubmit={submit}>
+            <div className="form__row">
+              <div className="field">
+                <label htmlFor="name">Name</label>
+                <input id="name" name="name" autoComplete="name" required value={form.name} onChange={change} />
               </div>
               <div className="field">
-                <label htmlFor="subject">Subject</label>
-                <input id="subject" name="subject" type="text" required value={form.subject} onChange={handleChange} placeholder="Request for Quote" />
+                <label htmlFor="email">Email</label>
+                <input id="email" name="email" type="email" autoComplete="email" required value={form.email} onChange={change} />
+              </div>
+            </div>
+            <div className="form__row">
+              <div className="field">
+                <label htmlFor="phone">Phone <small>(optional)</small></label>
+                <input id="phone" name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={change} />
               </div>
               <div className="field">
-                <label htmlFor="message">Message</label>
-                <textarea id="message" name="message" rows="5" required value={form.message} onChange={handleChange} placeholder="Tell us about your requirement..." />
+                <label htmlFor="company">Company <small>(optional)</small></label>
+                <input id="company" name="company" autoComplete="organization" value={form.company} onChange={change} />
               </div>
-              <button type="submit" className="btn btn--primary btn--arrow" disabled={isLoading}>
-                {isLoading ? 'Sending...' : 'Send Message'}
-              </button>
-              {status && (
-                <p className="form-status" style={{ 
-                  color: status.type === 'success' ? 'green' : 'red',
-                  marginTop: '10px',
-                  padding: '10px',
-                  borderRadius: '4px',
-                  background: status.type === 'success' ? 'rgba(0,255,0,0.1)' : 'rgba(255,0,0,0.1)',
-                }}>
-                  {status.message}
-                </p>
-              )}
-            </form>
-          </Reveal>
+            </div>
+            <div className="field">
+              <label htmlFor="subject">Subject</label>
+              <input id="subject" name="subject" required value={form.subject} onChange={change} placeholder="For example: Request for Quote" />
+            </div>
+            <div className="field">
+              <label htmlFor="message">Message</label>
+              <textarea id="message" name="message" rows="6" required value={form.message} onChange={change}
+                placeholder="For an RFQ, include part numbers, quantities, specifications and the delivery location." />
+            </div>
+            <button type="submit" className="btn btn--solid" disabled={sending}>{sending ? 'Sending…' : 'Send message'}</button>
+            {status && (
+              <p role="status" className={`form__status ${status.ok ? 'form__status--ok' : 'form__status--error'}`}>{status.text}</p>
+            )}
+          </form>
         </div>
-
-        <div className="container">
-          <div className="map-frame">
-            <iframe
-              title="Banorinc SCS location"
-              loading="lazy"
-              src="https://www.google.com/maps?q=Plot+10CC+Bosun+Adekoya+Street,+Lekki,+Lagos,+Nigeria&output=embed"
-            />
+        <div className="wrap">
+          <div className="map">
+            <iframe title="Map of the Banorinc office in Lekki, Lagos" loading="lazy"
+              src="https://www.google.com/maps?q=Plot+10CC+Bosun+Adekoya+Street,+Lekki,+Lagos,+Nigeria&output=embed" />
           </div>
         </div>
       </section>
