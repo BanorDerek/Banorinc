@@ -21,6 +21,7 @@ export default function Footer() {
               <li><Link to="/work#blue-tidy">BlueTidy</Link></li>
               <li><Link to="/work#circle">Circle</Link></li>
               <li><Link to="/work#ulondu">Ulondu</Link></li>
+              <li><Link to="/work#elsewise">Elsewise</Link></li>
             </ul>
           </div>
           <div>

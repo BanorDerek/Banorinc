@@ -66,6 +66,13 @@ export const ventures = [
     status: 'In development',
     to: '/work#ulondu',
   },
+  {
+    name: 'Elsewise',
+    kind: 'Software',
+    summary: 'Interactive stories where the reader decides what happens next, on iPhone and Android.',
+    status: 'In beta',
+    to: '/work#elsewise',
+  },
 ]
 
 export const products = {
@@ -109,6 +116,20 @@ export const products = {
     status: 'Live on the App Store and at bluetidy.com',
     url: 'https://bluetidy.com',
     appStore: 'https://apps.apple.com/app/id6765632608',
+  },
+  elsewise: {
+    name: 'Elsewise',
+    line: 'Stories where your choices change what happens.',
+    body: 'Elsewise is an interactive story app. Each story plays out in scenes with art, music and characters, and at every turn the reader chooses what to say or do. Their choices shape relationships, open new paths and lead to different endings. It starts with stories set in Nigeria, beginning with Owambe Season, a Lagos wedding planner’s biggest booking.',
+    features: [
+      ['Your choices matter', 'What you say and do changes how characters treat you, which scenes you see and how the story ends.'],
+      ['Stories in parts', 'Stories continue across parts, and Part 2 remembers what you chose in Part 1.'],
+      ['Read offline', 'Download a story once and read it anywhere, with no data.'],
+      ['Free to start', 'The first story is free. Gems unlock premium choices and outfits, and readers can earn them too.'],
+    ],
+    platform: 'iPhone and Android',
+    status: 'In beta on TestFlight. App Store and Google Play release coming.',
+    shop: '/elsewise',
   },
 }
 

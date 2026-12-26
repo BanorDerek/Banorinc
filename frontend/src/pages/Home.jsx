@@ -114,6 +114,7 @@ export default function Home() {
           <ProductPanel id="circle" />
           <ProductPanel id="ulondu" flip />
           <ProductPanel id="bluetidy" />
+          <ProductPanel id="elsewise" flip />
         </div>
       </section>
 
