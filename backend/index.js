@@ -88,12 +88,21 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'OK', message: 'Server is running' })
 })
 
-// Serve static files if React build is in the same directory
+// Every page of the website (/about, /contact, /elsewise, ...) is the same
+// index.html; the browser then shows the right page. This app answers every
+// address that isn't a real file, so send back the CURRENT website, which the
+// GitHub deploy keeps up to date in public_html (one folder up). An old copy
+// in backend/dist was being served before, showing the pre-redesign site.
 const path = require('path')
-app.use(express.static(path.join(__dirname, 'dist')))
+const fs = require('fs')
+const SITE_DIR = process.env.SITE_DIR || path.join(__dirname, '..')
 
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'index.html'))
+  const page = path.join(SITE_DIR, 'index.html')
+  if (!fs.existsSync(page)) return res.status(404).send('Not found')
+  // Never cache it: each deploy points it at new files.
+  res.set('Cache-Control', 'no-cache')
+  res.sendFile(page)
 })
 
 app.listen(PORT, () => {
