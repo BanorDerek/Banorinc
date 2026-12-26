@@ -11,6 +11,7 @@ import SupplyChain from './pages/SupplyChain.jsx'
 import MarketDevelopment from './pages/MarketDevelopment.jsx'
 import ServiceDetail from './pages/ServiceDetail.jsx'
 import Contact from './pages/Contact.jsx'
+import ElsewiseShop from './pages/ElsewiseShop.jsx'
 
 // Scroll to the top on page change, or to the #section when the link has one.
 function ScrollManager() {
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/businesses" element={<Businesses />} />
           <Route path="/work" element={<Work />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/elsewise" element={<ElsewiseShop />} />
           <Route path="/service" element={<Service />} />
           <Route path="/service/supply-chain" element={<SupplyChain />} />
           <Route path="/service/technology-platforms" element={<Navigate to="/work" replace />} />
