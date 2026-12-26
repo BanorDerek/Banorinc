@@ -4,6 +4,9 @@ import circleIcon from '../assets/brand/circle-icon.webp'
 import circleCard from '../assets/brand/circle-card.webp'
 import ulonduMark from '../assets/brand/ulondu-mark.png'
 import bluetidy from '../assets/brand/bluetidy-logo.png'
+import elsewiseScene from '../assets/brand/elsewise-scene.webp'
+import elsewiseAda from '../assets/brand/elsewise-ada.webp'
+import elsewiseIcon from '../assets/brand/elsewise-icon.webp'
 
 export function Photo({ src, alt, className = '', caption, eager = false, position }) {
   return (
@@ -137,13 +140,35 @@ function UlonduArt() {
   )
 }
 
+// A moment from Owambe Season: Ada at a party, and a choice to make.
+function ElsewiseArt() {
+  return (
+    <div className="phone" role="img" aria-label="Elsewise on an iPhone: Ada at a party, with two choices to pick from">
+      <div className="phone__screen story">
+        <img src={elsewiseScene} alt="" loading="lazy" />
+        <span className="phone__island" />
+        <img className="story__character" src={elsewiseAda} alt="" loading="lazy" />
+        <div className="story__line">
+          <b>Ada</b>
+          <p>The bride’s mother is walking straight at me. Smile, Ada.</p>
+        </div>
+        <div className="story__choices">
+          <span>Greet her first</span>
+          <span><i>◆ 15</i> Compliment her gele</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const art = {
   circle: <CircleArt />,
   ulondu: <UlonduArt />,
   bluetidy: <img src={bluetidy} alt="BlueTidy whale logo" loading="lazy" />,
+  elsewise: <ElsewiseArt />,
 }
-const icons = { circle: circleIcon, ulondu: ulonduMark, bluetidy: null }
-const ids = { circle: 'circle', ulondu: 'ulondu', bluetidy: 'blue-tidy' }
+const icons = { circle: circleIcon, ulondu: ulonduMark, bluetidy: null, elsewise: elsewiseIcon }
+const ids = { circle: 'circle', ulondu: 'ulondu', bluetidy: 'blue-tidy', elsewise: 'elsewise' }
 
 export function ProductPanel({ id, flip = false, detailed = false }) {
   const p = products[id]
@@ -168,6 +193,7 @@ export function ProductPanel({ id, flip = false, detailed = false }) {
         </dl>
         <div className="btn-row">
           {p.appStore && <a className="btn btn--solid" href={p.appStore} target="_blank" rel="noopener noreferrer">Download on the App Store</a>}
+          {p.shop && detailed && <Link className="btn btn--line" to={p.shop}>Buy gems</Link>}
           {p.url
             ? <a className="btn btn--line" href={p.url} target="_blank" rel="noopener noreferrer">Use it on the web</a>
             : detailed

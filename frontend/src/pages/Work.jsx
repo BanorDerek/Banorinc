@@ -13,6 +13,7 @@ export default function Work() {
         <ProductPanel id="circle" detailed />
         <ProductPanel id="ulondu" flip detailed />
         <ProductPanel id="bluetidy" detailed />
+        <ProductPanel id="elsewise" flip detailed />
       </div>
       <section className="section section--white">
         <div className="wrap split">

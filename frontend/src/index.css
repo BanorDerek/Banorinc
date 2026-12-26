@@ -539,3 +539,33 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .shop-packs { grid-template-columns: 1fr; }
   .shop-lookup { flex-direction: column; align-items: stretch; }
 }
+
+/* Elsewise — its own palette, taken from the app */
+.product--elsewise .product__art { background: radial-gradient(120% 90% at 50% 20%, #2a1d0b 0%, #0b0f14 70%); }
+.product--elsewise .product__text { background: #0b0f14; color: #f3f5f7; }
+.product--elsewise .product__text > p { color: #b6bfc9; }
+.product--elsewise .product__line { color: #ffb547; }
+.product--elsewise .product__features span, .product--elsewise .product__meta dt { color: #8792a0; }
+.product--elsewise .product__name img { border-radius: 12px; }
+.product--elsewise .btn--solid { background: #ffb547; border-color: #ffb547; color: #1b1306; }
+.product--elsewise .btn--solid:hover { background: #ffc66e; border-color: #ffc66e; }
+.product--elsewise .btn--line { color: #f3f5f7; border-color: rgba(255,255,255,.4); }
+.product--elsewise .btn--line:hover { background: #f3f5f7; color: #0b0f14; border-color: #f3f5f7; }
+.story { background: #0b0f14; color: #f3f5f7; justify-content: flex-end; }
+.phone__screen > img.story__character {
+  inset: auto; left: 50%; bottom: 118px; transform: translateX(-50%); width: 88%; height: auto; object-fit: contain;
+  z-index: 1; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45));
+}
+.story__line {
+  position: relative; z-index: 2; margin: 0 12px 8px; padding: 10px 12px 11px; border-radius: 14px;
+  background: rgba(11, 15, 20, .88); border: 1px solid rgba(255,255,255,.12);
+}
+.story__line b { display: inline-block; font-size: 10px; letter-spacing: .04em; color: #1b1306; background: #ffb547; border-radius: 6px; padding: 2px 7px; margin-bottom: 5px; }
+.story__line p { font-size: 12px; line-height: 1.45; margin: 0; color: #f3f5f7; }
+.story__choices { position: relative; z-index: 2; display: grid; gap: 6px; padding: 0 12px 22px; }
+.story__choices span {
+  font-size: 11px; font-weight: 650; padding: 9px 12px; border-radius: 12px;
+  background: rgba(29, 37, 46, .94); border: 1px solid rgba(255,255,255,.14); color: #f3f5f7;
+}
+.story__choices span:last-child { border-color: rgba(255,181,71,.7); }
+.story__choices i { font-style: normal; color: #ffb547; margin-right: 6px; }
